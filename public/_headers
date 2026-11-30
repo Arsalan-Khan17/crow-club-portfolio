@@ -1,0 +1,16 @@
+# Cloudflare: cache rules (a static export cannot set headers itself).
+# The 3D assets (about 20 MB) keep fixed names and are versioned by ?v=N, so a day
+# in the browser, then served stale while revalidating, spares returning visitors a re-download.
+/models/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/lightmaps/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/hdri/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/textures/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/audio/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+# Next's build files carry a content hash in their names: they never change.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

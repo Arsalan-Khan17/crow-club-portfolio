@@ -1,0 +1,35 @@
+node_modules/
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+*.log
+.env*
+!.env.example
+artifacts/visual-reviews/*.webm
+
+# Large, regenerable 3D sources and intermediates (see tools/ and ASSET_LICENSES.md
+# for how to rebuild: fetch_assets.py -> build_*.py -> bake_export.py -> build-web-assets.mjs)
+assets/source/
+assets/build/
+# QA screenshots
+artifacts/
+# Third-party tool downloads (MPFB / CharacterCreator)
+tools/vendor/
+# Private: the CV includes a phone number
+cv/
+# Superseded models no longer loaded by the site
+public/models/strategist.glb
+public/models/gambling-room.glb
+public/models/port-city.glb
+# Build caches
+*.tsbuildinfo
+__pycache__/
+
+# Local Blender extension installs (MPFB, GPL; not part of the site)
+.blender/
+.claude/
+
+# Cloudflare local dev state
+.wrangler/

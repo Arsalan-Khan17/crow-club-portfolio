@@ -1,0 +1,13 @@
+// Cloudflare Workers, static assets only (no Worker script): the static export in out/.
+// Requests for static assets are free and unlimited on the Free plan (Cloudflare docs,
+// workers/static-assets/billing-and-limitations). Set NEXT_PUBLIC_SITE_URL in the build
+// settings to the workers.dev address, for the share images.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
